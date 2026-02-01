@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大模型算法工程师招聘 - 前沿AI技术岗位</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6D28D9;
+            --accent: #06B6D4;
+            --dark-bg: #111827;
+            --light-bg: #0F172A;
+            --text-light: #F3F4F6;
+            --text-muted: #D1D5DB;
+            --success: #10B981;
+            --warning: #F59E0B;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--light-bg) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(109, 40, 217, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            box-shadow: 0 0 20px rgba(109, 40, 217, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(109, 40, 217, 0.8);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(6, 182, 212, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(109, 40, 217, 0.2);
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section */
+        section {
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Directions Grid */
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .direction-card {
+            background: linear-gradient(135deg, rgba(109, 40, 217, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%) 1;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .direction-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .direction-card:hover::before {
+            left: 100%;
+        }
+
+        .direction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(109, 40, 217, 0.3);
+        }
+
+        .direction-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .direction-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .direction-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Requirements Section */
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .requirement-card {
+            background: rgba(109, 40, 217, 0.05);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .requirement-card:hover {
+            background: rgba(109, 40, 217, 0.1);
+            transform: translateX(5px);
+        }
+
+        .requirement-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .requirement-card ul {
+            list-style: none;
+        }
+
+        .requirement-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-muted);
+        }
+
+        .requirement-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Assessment Section */
+        .assessment-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .assessment-question {
+            background: rgba(109, 40, 217, 0.05);
+            border: 1px solid rgba(109, 40, 217, 0.2);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .assessment-question.answered {
+            background: rgba(16, 185, 129, 0.05);
+            border-color: var(--success);
+        }
+
+        .assessment-question h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: var(--accent);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .option.selected {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 1rem;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, rgba(109, 40, 217, 0.2) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .result-score {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+        }
+
+        .result-level {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+            color: var(--accent);
+        }
+
+        .result-feedback {
+            color: var(--text-muted);
+            margin: 1.5rem 0;
+            line-height: 1.8;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(109, 40, 217, 0.2);
+            border-radius: 4px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* Comparison Section */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(109, 40, 217, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: rgba(109, 40, 217, 0.2);
+            padding: 1rem;
+            text-align: left;
+            color: var(--accent);
+            font-weight: 600;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(109, 40, 217, 0.1);
+            color: var(--text-muted);
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(109, 40, 217, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(109, 40, 217, 0.2);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Hidden by default */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Loading animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">LLM Engineer</div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('directions')">三大方向</a></li>
+                <li><a onclick="scrollToSection('requirements')">岗位要求</a></li>
+                <li><a onclick="scrollToSection('assessment')">自我评估</a></li>
+                <li><a onclick="scrollToSection('comparison')">岗位对比</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>大模型算法工程师</h1>
+            <p>站在AI前沿，用最先进的大模型技术重塑金融信贷行业的未来</p>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="scrollToSection('assessment')">开始自测</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('directions')">了解岗位</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Directions Section -->
+    <section id="directions" class="container">
+        <h2>三大核心方向</h2>
+        <div class="directions-grid">
+            <div class="direction-card">
+                <div class="direction-icon">🔄</div>
+                <h3>强化学习（RLHF）</h3>
+                <p>教AI模型"学会做正确的事"。通过强化学习优化大模型的对齐过程，让模型在金融风控、信贷决策等场景中表现更好。这是让大模型真正有用的关键一步。</p>
+            </div>
+            <div class="direction-card">
+                <div class="direction-icon">🧠</div>
+                <h3>预训练</h3>
+                <p>从零开始训练大模型，或在通用大模型基础上进行金融领域的专门预训练。打造一个"金融专家级别"的AI模型，掌握金融专业术语和特殊知识。</p>
+            </div>
+            <div class="direction-card">
+                <div class="direction-icon">🤖</div>
+                <h3>Agent智能体</h3>
+                <p>让AI不仅能生成文本，还能自主思考和决策。开发能自动完成复杂业务流程的AI助手，自动分析用户信息、查询规则、计算评分，给出信贷决策建议。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements Section -->
+    <section id="requirements" class="container">
+        <h2>岗位要求详解</h2>
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>📚 学历背景</h3>
+                <ul>
+                    <li>本科及以上学历</li>
+                    <li>计算机/AI/数学/统计学专业</li>
+                    <li>硕士或博士优先</li>
+                </ul>
+            </div>
+            <div class="requirement-card">
+                <h3>💻 技术能力</h3>
+                <ul>
+                    <li>大模型预训练与微调</li>
+                    <li>强化学习与对齐（RLHF）</li>
+                    <li>数据合成与处理</li>
+                    <li>Agent开发与优化</li>
+                </ul>
+            </div>
+            <div class="requirement-card">
+                <h3>🏆 学术成就</h3>
+                <ul>
+                    <li>顶级会议论文发表</li>
+                    <li>开源项目经验</li>
+                    <li>金融领域应用经验</li>
+                </ul>
+            </div>
+            <div class="requirement-card">
+                <h3>🌍 英文能力</h3>
+                <ul>
+                    <li>快速阅读论文</li>
+                    <li>理解前沿算法</li>
+                    <li>复现研究成果</li>
+                </ul>
+            </div>
+            <div class="requirement-card">
+                <h3>🎯 问题解决</h3>
+                <ul>
+                    <li>独立分析问题</li>
+                    <li>创新思维</li>
+                    <li>设计解决方案</li>
+                </ul>
+            </div>
+            <div class="requirement-card">
+                <h3>👥 综合素质</h3>
+                <ul>
+                    <li>责任心强</li>
+                    <li>积极主动</li>
+                    <li>团队协作精神</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assessment Section -->
+    <section id="assessment" class="container">
+        <h2>候选人匹配度自测</h2>
+        <div class="assessment-container">
+            <div id="assessment-form"></div>
+            <div id="assessment-result" class="hidden"></div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison" class="container">
+        <h2>与其他岗位的区别</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>对比维度</th>
+                    <th>大模型工程师</th>
+                    <th>ML工程师</th>
+                    <th>NLP工程师</th>
+                    <th>算法研究员</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>技术深度</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>工程能力</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐</td>
+                    <td>⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>应用落地</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐</td>
+                    <td>⭐</td>
+                </tr>
+                <tr>
+                    <td>技术更新速度</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td>⭐⭐</td>
+                    <td>⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>人才稀缺度</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐</td>
+                    <td>⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>大模型算法工程师招聘</h3>
+            <p>我们正在寻找充满激情、追求卓越的大模型算法工程师，站在AI前沿，用最先进的技术重塑金融信贷行业的未来。</p>
+            <p style="margin-top: 2rem; font-size: 0.9rem;">© 2026 LLM Algorithm Engineer Recruitment. 助力AI人才找到理想岗位。</p>
+        </div>
+    </footer>
+
+    <script>
+        // Assessment data
+        const assessmentQuestions = [
+            {
+                question: "你在大模型领域的主要工作方向是什么？",
+                options: [
+                    { text: "数据标注/模型部署", score: 10 },
+                    { text: "模型微调/推理优化", score: 40 },
+                    { text: "强化学习/预训练/Agent", score: 100 },
+                    { text: "其他领域", score: 0 }
+                ]
+            },
+            {
+                question: "你在大模型领域有多少年的实际项目经验？",
+                options: [
+                    { text: "无经验", score: 0 },
+                    { text: "少于1年", score: 20 },
+                    { text: "1-2年", score: 50 },
+                    { text: "3年以上", score: 100 }
+                ]
+            },
+            {
+                question: "你是否有顶级会议论文发表或开源项目经验？",
+                options: [
+                    { text: "没有", score: 0 },
+                    { text: "有开源项目，但影响力有限", score: 40 },
+                    { text: "有顶级会议论文或知名开源项目", score: 100 },
+                    { text: "两者都有", score: 150 }
+                ]
+            },
+            {
+                question: "你是否有金融、风控或信贷领域的大模型应用经验？",
+                options: [
+                    { text: "没有", score: 0 },
+                    { text: "有相关领域经验，但不是金融", score: 30 },
+                    { text: "有金融领域的大模型应用经验", score: 100 }
+                ]
+            },
+            {
+                question: "你对最新的大模型技术（最近3个月的论文/进展）的了解程度？",
+                options: [
+                    { text: "了解不多", score: 10 },
+                    { text: "有基本了解", score: 40 },
+                    { text: "深入了解，能快速复现论文", score: 100 }
+                ]
+            },
+            {
+                question: "你的英文阅读和论文理解能力如何？",
+                options: [
+                    { text: "需要改进", score: 20 },
+                    { text: "一般，能理解大部分内容", score: 50 },
+                    { text: "优秀，能快速理解和复现论文", score: 100 }
+                ]
+            },
+            {
+                question: "你的团队协作和沟通能力如何？",
+                options: [
+                    { text: "需要改进", score: 20 },
+                    { text: "一般", score: 50 },
+                    { text: "优秀", score: 100 }
+                ]
+            }
+        ];
+
+        let selectedAnswers = {};
+
+        function initAssessment() {
+            const form = document.getElementById('assessment-form');
+            form.innerHTML = '';
+
+            assessmentQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'assessment-question';
+                questionDiv.id = `question-${index}`;
+
+                let optionsHTML = '<div>';
+                q.options.forEach((opt, optIndex) => {
+                    optionsHTML += `
+                        <label class="option">
+                            <input type="radio" name="q${index}" value="${opt.score}" onchange="selectAnswer(${index}, ${opt.score}, '${optIndex}')">
+                            <span>${opt.text}</span>
+                        </label>
+                    `;
+                });
+                optionsHTML += '</div>';
+
+                questionDiv.innerHTML = `
+                    <h3>Q${index + 1}: ${q.question}</h3>
+                    ${optionsHTML}
+                `;
+
+                form.appendChild(questionDiv);
+            });
+
+            // Add submit button
+            const submitBtn = document.createElement('button');
+            submitBtn.className = 'btn btn-primary';
+            submitBtn.style.width = '100%';
+            submitBtn.style.marginTop = '2rem';
+            submitBtn.textContent = '查看评估结果';
+            submitBtn.onclick = showResult;
+            form.appendChild(submitBtn);
+        }
+
+        function selectAnswer(questionIndex, score, optIndex) {
+            selectedAnswers[questionIndex] = score;
+            document.getElementById(`question-${questionIndex}`).classList.add('answered');
+        }
+
+        function showResult() {
+            const answeredCount = Object.keys(selectedAnswers).length;
+            if (answeredCount < assessmentQuestions.length) {
+                alert(`请完成所有问题（已完成 ${answeredCount}/${assessmentQuestions.length}）`);
+                return;
+            }
+
+            const totalScore = Object.values(selectedAnswers).reduce((a, b) => a + b, 0);
+            const maxScore = assessmentQuestions.reduce((sum, q) => {
+                return sum + Math.max(...q.options.map(o => o.score));
+            }, 0);
+            const percentage = Math.round((totalScore / maxScore) * 100);
+
+            let level, feedback, color;
+            if (percentage >= 80) {
+                level = '高度匹配 ✨';
+                feedback = '恭喜！你的背景与岗位要求高度匹配。你在大模型领域有深度经验，具备强大的技术实力。建议立即投递简历，强调你在强化学习、预训练或Agent开发中的深度经验。';
+                color = '#10B981';
+            } else if (percentage >= 60) {
+                level = '中等匹配 👍';
+                feedback = '不错！你具备岗位的核心要求。建议继续完善某些方面的经验，特别是在金融领域的应用经验或顶级会议论文发表方面。';
+                color = '#06B6D4';
+            } else if (percentage >= 40) {
+                level = '基础匹配 📚';
+                feedback = '还有机会！你具备一定的基础。建议系统学习大模型的强化学习、预训练等核心技术，并积累实际项目经验，特别是在金融领域的应用。';
+                color = '#F59E0B';
+            } else {
+                level = '需要提升 💪';
+                feedback = '继续努力！建议系统学习大模型基础知识、深度学习框架、强化学习等核心技术，并在实际项目中积累经验。';
+                color = '#EF4444';
+            }
+
+            const resultDiv = document.getElementById('assessment-result');
+            resultDiv.innerHTML = `
+                <div class="result-card">
+                    <div style="font-size: 1.25rem; color: var(--text-muted); margin-bottom: 1rem;">你的匹配度</div>
+                    <div class="result-score" style="color: ${color};">${percentage}%</div>
+                    <div class="result-level" style="color: ${color};">${level}</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${percentage}%; background: linear-gradient(90deg, ${color} 0%, ${color}80 100%);"></div>
+                    </div>
+                    <div class="result-feedback">${feedback}</div>
+                    <button class="btn btn-secondary" onclick="resetAssessment()" style="margin-top: 1.5rem;">重新测试</button>
+                </div>
+            `;
+
+            document.getElementById('assessment-form').classList.add('hidden');
+            resultDiv.classList.remove('hidden');
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetAssessment() {
+            selectedAnswers = {};
+            document.getElementById('assessment-form').classList.remove('hidden');
+            document.getElementById('assessment-result').classList.add('hidden');
+            initAssessment();
+        }
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initAssessment);
+    </script>
+</body>
+</html>
